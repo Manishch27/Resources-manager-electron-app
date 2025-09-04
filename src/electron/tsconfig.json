@@ -1,0 +1,14 @@
+{
+    "compilerOptions": {
+        // Enable all strict type-checking options
+        "strict": true,
+        // Specify ECMAScript target version
+        "target": "ESnext",
+        // Specify module code generation method for Node.js with ESM support
+        "module": "NodeNext",
+        // Redirect output structure to the specified directory
+        "outDir": "../../dist-electron",
+        // Skip type checking of default library declaration files
+        "skipDefaultLibCheck": true
+    }
+}
