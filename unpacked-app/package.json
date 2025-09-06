@@ -1,0 +1,12 @@
+{
+  "name": "electron-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "dependencies": {
+    "os-utils": "^0.0.14",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  }
+}
