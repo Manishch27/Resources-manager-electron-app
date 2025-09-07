@@ -6,7 +6,7 @@ function App() {
   const [count, setCount] = useState(0)
 
   useEffect(()=>{
-    window.electron.subscribeStatistics(stats => console.log("stats",stats))
+    window.electron.subscribeStatistics(stats => console.log(stats))
   },[])
 
   return (

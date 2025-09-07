@@ -8,3 +8,7 @@ export const getPreloadPath = ()=>{
     : path.join(app.getAppPath(), 'dist-electron', 'preload.cjs') 
     )
 }
+
+export const getUIPath = ()=>{
+    return path.join(app.getAppPath(), 'dist-react', 'index.html')
+}
