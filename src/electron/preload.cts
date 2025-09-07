@@ -1,6 +1,26 @@
-const electron = require("electron")
+// src/electron/preload.cts
+const { contextBridge, ipcRenderer } =  require("electron");
 
-electron.contextBridge.exposeInMainWorld("electron", {
-    subscribeStatistics: (callback: (statistics: any) => void) => callback({}),
-    getStaticData: () => console.log("Static")
-});
+// Use the globally declared types from types.d.ts
+const api: Window['electron'] = {
+  subscribeStatistics: (callback) => {
+    ipcOn('statistics', (stats) => {
+      callback(stats);
+    });
+  },
+
+  getStaticData: () => ipcInvoke('getstaticData')
+} satisfies Window['electron'];
+
+contextBridge.exposeInMainWorld("electron", api);
+
+const ipcInvoke =  <Key extends keyof EventPayloadMapping>(key: Key): Promise<EventPayloadMapping[Key]> =>{
+  return ipcRenderer.invoke(key)
+  }
+
+
+  const ipcOn = <Key extends keyof EventPayloadMapping>(
+    key: Key, 
+    callback: (payload: EventPayloadMapping[Key]) => void)=>{
+      ipcRenderer.on(key, (_: unknown, payload: EventPayloadMapping[Key]) => callback(payload))
+    }

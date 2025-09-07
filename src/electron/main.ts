@@ -1,7 +1,7 @@
 import {app, BrowserWindow} from 'electron'
 import path from 'path'
-import { isDev } from './util.js';
-import { pollResources } from './resourceManager.js';
+import { ipcMainHandle, isDev } from './util.js';
+import { getStaticData, pollResources } from './resourceManager.js';
 import { getPreloadPath } from './pathResolver.js';
 
 app.on("ready", ()=>{
@@ -25,6 +25,10 @@ app.on("ready", ()=>{
     console.log('Loading production index:', indexPath);
     mainWindow.loadFile(indexPath);
     }
+    
+    pollResources(mainWindow)
 
-    pollResources()
+    ipcMainHandle("getstaticData", ()=>{
+      return getStaticData()
+    })
 })

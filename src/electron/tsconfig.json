@@ -9,6 +9,11 @@
         // Redirect output structure to the specified directory
         "outDir": "../../dist-electron",
         // Skip type checking of default library declaration files
-        "skipDefaultLibCheck": true
+        "skipDefaultLibCheck": true,
+
+        // global types
+
+        "types": ["../types"]
+
     }
 }
