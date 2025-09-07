@@ -15,9 +15,11 @@ type staticData = {
     totalMemoryGB: number;
 }
 
+type unsubscribeFunction = () => void
+
 interface Window {
     electron: {
-        subscribeStatistics: (callback: (statistics: Statistics) => void) => void;
+        subscribeStatistics: (callback: (statistics: Statistics) => void) => unsubscribeFunction;
         getStaticData: ()=> Promise<staticData>
     }
 }
