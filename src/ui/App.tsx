@@ -11,8 +11,7 @@ function App() {
     ()=> data.map((stats)=> stats.cpuUsage),
     [data]
     )
-
-    console.log("cpu usage", cpuUsage)
+    
   return (
     <div style={{height: 120}}>
       <Chart data={cpuUsage} maxDataPoints={10}/>
