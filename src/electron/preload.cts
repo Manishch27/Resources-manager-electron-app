@@ -9,6 +9,12 @@ const api: Window['electron'] = {
     });
   },
 
+  subscribeView: (callback) =>{
+      return ipcOn('changeView', (stats)=>{
+        callback(stats)
+      });
+    },
+
   getStaticData: () => ipcInvoke('getstaticData')
 } satisfies Window['electron'];
 

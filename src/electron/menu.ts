@@ -1,5 +1,5 @@
 import { BrowserWindow, Menu, app } from "electron"
-import { isDev } from "./util.js"
+import { ipcWebContentsSend, isDev } from "./util.js"
 
 export const createMenu = (mainWindow: BrowserWindow)=>{
     Menu.setApplicationMenu(Menu.buildFromTemplate([{
@@ -23,13 +23,17 @@ export const createMenu = (mainWindow: BrowserWindow)=>{
          type: 'submenu',
          submenu: [
             {
-            label: "CPU"
+            label: "CPU",
+            click: ()=>ipcWebContentsSend('changeView', mainWindow.webContents, 'CPU')
          },
          {
-            label: "RAM"
+            label: "RAM",
+            click: ()=>ipcWebContentsSend('changeView', mainWindow.webContents, 'RAM')
          },
          {
-            label: "STORAGE"
+            label: "STORAGE",
+            click: ()=>ipcWebContentsSend('changeView', mainWindow.webContents, 'STORAGE')
+
          }
         ]            
         }
