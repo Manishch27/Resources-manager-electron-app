@@ -3,6 +3,7 @@ import path from 'path'
 import { ipcMainHandle, isDev } from './util.js';
 import { getStaticData, pollResources } from './resourceManager.js';
 import { getPreloadPath, getUIPath } from './pathResolver.js';
+import { createMenu } from './menu.js';
 
 app.on("ready", ()=>{
     const mainWindow = new BrowserWindow({
@@ -31,4 +32,7 @@ app.on("ready", ()=>{
     ipcMainHandle("getstaticData", ()=>{
       return getStaticData()
     })
+
+
+    createMenu(mainWindow);
 })
