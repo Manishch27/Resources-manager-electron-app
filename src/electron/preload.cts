@@ -1,5 +1,5 @@
 // src/electron/preload.cts
-import { contextBridge, ipcRenderer } from "electron";
+const { contextBridge, ipcRenderer } =  require("electron");
 
 // Use the globally declared types from types.d.ts
 const api: Window['electron'] = {

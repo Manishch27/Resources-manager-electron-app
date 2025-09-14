@@ -1,11 +1,10 @@
-import {useMemo, useState } from 'react'
+import {useMemo} from 'react'
 import './App.css'
 import { useStatistics } from './usestatistics'
 import Chart from './Chart'
 
 function App() {
-  const [count, setCount] = useState(0)
-  
+
   const data = useStatistics(10);
   const cpuUsage = useMemo(
     ()=> data.map((stats)=> stats.cpuUsage),
